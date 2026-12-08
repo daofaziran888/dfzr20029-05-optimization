@@ -16,14 +16,49 @@
     ><button>预测主题</button>
   </form>
 </section>
-<section id="result" hidden>
-  <h2>本条判断</h2>
-  <p id="prediction"></p>
-  <p id="example"></p>
-  <form id="review">
-    <label>人工确认的主题<select id="label"></select></label
-    ><button>保存复核</button>
-  </form>
+<section id="result" hidden data-case-id="">
+  <h2>办件 <span id="case-no" data-testid="case-no"></span></h2>
+  <p id="case-notice" class="notice" data-testid="case-notice" hidden></p>
+  <div class="controls">
+    <button id="tab-preview" class="secondary" type="button">引用预览</button>
+    <button id="tab-detail" class="secondary" type="button">详情与逐字原文</button>
+    <button id="claim-correction" class="secondary" type="button" hidden>签领来源更正</button>
+  </div>
+  <div id="pane-preview" data-testid="pane-preview">
+    <h3>引用预览 <span id="preview-version" class="badge"></span></h3>
+    <div id="citation-preview" class="citation" data-testid="citation-preview"></div>
+    <p id="emphasis-line" data-testid="emphasis-line"></p>
+    <p id="readonly-line" data-testid="readonly-line"></p>
+    <div class="controls">
+      <button id="to-detail" class="secondary" type="button">回到详情核对原文</button>
+      <button id="to-sign" type="button">前往签认</button>
+    </div>
+  </div>
+  <div id="pane-detail" data-testid="pane-detail" hidden>
+    <h3>本条判断</h3>
+    <p id="prediction"></p>
+    <p id="example"></p>
+    <h4>逐字原文</h4>
+    <pre id="citation-raw" data-testid="citation-raw"></pre>
+    <p id="version-line" data-testid="version-line"></p>
+    <form id="review">
+      <label>人工确认的主题<select id="label"></select></label
+      ><button>保存复核</button>
+    </form>
+    <details id="correction-box">
+      <summary>来源岗发布更正</summary>
+      <form id="publish">
+        <label
+          >更正后引文<textarea
+            id="correction-text"
+            minlength="2"
+            maxlength="1500"
+            required
+          ></textarea></label
+        ><button>发布更正</button>
+      </form>
+    </details>
+  </div>
 </section>
 <section>
   <h2>近期反馈</h2>
